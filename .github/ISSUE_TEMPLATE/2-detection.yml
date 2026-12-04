@@ -1,0 +1,57 @@
+name: Wrong result
+description: A false positive, a missed vulnerability, or a wrong severity
+title: "[detection] "
+labels: ["detection", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Auditwright. **Do not report security vulnerabilities in Auditwright itself here.** Use the Security tab and choose "Report a vulnerability" so the report stays private.
+        Please reduce the example to a few lines of code you are comfortable sharing publicly; never paste real secrets.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - False positive (reported, but not a real issue)
+        - Missed issue (a real vulnerability was not reported)
+        - Wrong severity or confidence
+        - Report rendering problem (HTML, SARIF, JUnit, CSV, Markdown)
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID
+      description: For example AW-PY-003. Leave empty for a missed issue.
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal example
+      description: The smallest snippet or config that shows the problem, with the file name.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What Auditwright reported
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `auditwright doctor`
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: The example contains no real secrets, credentials or private code.
+          required: true

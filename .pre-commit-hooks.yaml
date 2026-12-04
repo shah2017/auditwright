@@ -1,0 +1,14 @@
+- id: auditwright
+  name: auditwright (security audit of the repository)
+  description: Code, secrets, configuration, hidden characters and crypto checks; fails on high or critical findings.
+  entry: auditwright scan --offline --fail-on high --min-severity high
+  language: python
+  pass_filenames: false
+  always_run: true
+- id: auditwright-secrets
+  name: auditwright secrets
+  description: Fast secret scan only.
+  entry: auditwright scan --offline --only secrets --fail-on medium --min-severity medium
+  language: python
+  pass_filenames: false
+  always_run: true

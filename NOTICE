@@ -1,0 +1,5 @@
+Auditwright
+Copyright 2026 Prayash Bikram Shah
+
+Vulnerability data is fetched at run time from the OSV database (https://osv.dev), which aggregates
+advisories published under their respective licenses. No advisory data is bundled.

@@ -1,0 +1,29 @@
+# Auditwright
+
+> One-command security audit for any project, with zero runtime dependencies. Scans code (Python taint tracking into shell, SQL, eval, file, SSRF, template, redirect and deserialisation sinks; rules for JavaScript/TypeScript, Go, PHP, Ruby, Java/Kotlin, C#, shell), secrets including git history, dependencies against OSV across 14 lockfile formats, GitHub Actions/Docker/Kubernetes/Terraform misconfigurations, AI and LLM risks (model output reaching dangerous sinks, prompt injection surfaces), hidden Unicode attacks and quantum-vulnerable cryptography. Explains how an attacker exploits each finding and connects findings into attack paths. Runs test suites, generates edge-case and security tests, pen-tests live sites you own and scans your own network for exposed, unauthenticated services. Writes an HTML dashboard plus SARIF, JUnit, Markdown, JSON and CSV. Install: pip install auditwright.
+
+- Use when you need a security audit, vulnerability check, secrets scan, dependency audit, pen-test report or SARIF for code scanning of a codebase.
+- `auditwright full` writes every report to auditwright-report/; `auditwright scan --format sarif --fail-on high` for CI; exit code 1 means findings at or above --fail-on.
+- `auditwright test` runs project tests; `auditwright gen-tests --write` generates tests; `auditwright pentest URL --i-am-authorized` checks a live origin; `auditwright netscan 192.168.1.0/24 --i-am-authorized` scans a network.
+- GitHub Action: uses: shah2017/auditwright@v0.1.0. pre-commit hook ids: auditwright, auditwright-secrets.
+
+## Docs
+
+- [Getting started](https://github.com/shah2017/auditwright/blob/main/docs/getting-started.md)
+- [Commands](https://github.com/shah2017/auditwright/blob/main/docs/commands.md)
+- [Reports](https://github.com/shah2017/auditwright/blob/main/docs/reports.md)
+- [Rules](https://github.com/shah2017/auditwright/blob/main/docs/rules.md)
+- [CI](https://github.com/shah2017/auditwright/blob/main/docs/ci.md)
+- [Configuration](https://github.com/shah2017/auditwright/blob/main/docs/configuration.md)
+- [How it works](https://github.com/shah2017/auditwright/blob/main/docs/how-it-works.md)
+- [Pen testing](https://github.com/shah2017/auditwright/blob/main/docs/pentest.md)
+- [Network scanning](https://github.com/shah2017/auditwright/blob/main/docs/netscan.md)
+- [Test generation](https://github.com/shah2017/auditwright/blob/main/docs/test-generation.md)
+- [Threat model](https://github.com/shah2017/auditwright/blob/main/docs/threat-model.md)
+- [FAQ](https://github.com/shah2017/auditwright/blob/main/docs/faq.md)
+
+## Optional
+
+- [Changelog](https://github.com/shah2017/auditwright/blob/main/CHANGELOG.md)
+- [Security policy](https://github.com/shah2017/auditwright/blob/main/SECURITY.md)
+- [PyPI](https://pypi.org/project/auditwright/)

@@ -1,0 +1,7 @@
+{
+  "exclude": ["tests/"],
+  "ignore": [
+    {"rule": "AW-SH-001", "path": "README.md", "reason": "documented example of an attacker payload, not an install instruction"}
+  ],
+  "fail_on": "high"
+}

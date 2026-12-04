@@ -1,0 +1,76 @@
+name: Auditwright Security Audit
+description: Security audit, dependency vulnerabilities, secrets, CI/IaC misconfigurations and AI risks, with SARIF, HTML and JUnit reports.
+branding:
+  icon: shield
+  color: blue
+inputs:
+  path:
+    description: Directory to scan
+    default: "."
+  fail-on:
+    description: Fail the job on findings at or above this severity (info, low, medium, high, critical)
+    default: high
+  formats:
+    description: Report formats to write (comma separated)
+    default: sarif,html,md,junit,json
+  output:
+    description: Directory for report files
+    default: auditwright-report
+  args:
+    description: Extra arguments for `auditwright scan` (for example "--history --exclude fixtures/")
+    default: ""
+  upload-sarif:
+    description: Upload SARIF to GitHub code scanning (needs permissions security-events write)
+    default: "true"
+  upload-artifact:
+    description: Upload the report directory as a workflow artifact
+    default: "true"
+  version:
+    description: >-
+      Git ref of auditwright to install. Defaults to the ref this action is used at
+      (for example uses: shah2017/auditwright@v0.1.0 installs v0.1.0).
+    default: ""
+outputs:
+  exit-code:
+    description: auditwright's exit code (0 clean, 1 findings at or above fail-on, 2 error)
+    value: ${{ steps.scan.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.13"
+    - shell: bash
+      env:
+        AW_VERSION: ${{ inputs.version || github.action_ref || 'main' }}
+      run: python -m pip install --quiet "git+https://github.com/shah2017/auditwright@${AW_VERSION}"
+    - id: scan
+      shell: bash
+      env:
+        AW_PATH: ${{ inputs.path }}
+        AW_FAIL_ON: ${{ inputs.fail-on }}
+        AW_FORMATS: ${{ inputs.formats }}
+        AW_OUTPUT: ${{ inputs.output }}
+        AW_ARGS: ${{ inputs.args }}
+      run: |
+        set +e
+        read -r -a extra <<< "$AW_ARGS"
+        formats="$AW_FORMATS"
+        case ",$formats," in *,md,*) ;; *) formats="$formats,md";; esac
+        auditwright scan "$AW_PATH" --format "$formats" -o "$AW_OUTPUT" --fail-on "$AW_FAIL_ON" "${extra[@]}"
+        code=$?
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ -f "$AW_OUTPUT/auditwright.md" ]; then cat "$AW_OUTPUT/auditwright.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        echo "AW_EXIT=$code" >> "$GITHUB_ENV"
+    - if: ${{ inputs.upload-sarif == 'true' && hashFiles(format('{0}/auditwright.sarif', inputs.output)) != '' }}
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      with:
+        sarif_file: ${{ inputs.output }}/auditwright.sarif
+        category: auditwright
+    - if: ${{ inputs.upload-artifact == 'true' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: auditwright-report
+        path: ${{ inputs.output }}
+    - shell: bash
+      run: exit "${AW_EXIT:-2}"
