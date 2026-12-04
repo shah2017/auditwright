@@ -3,6 +3,13 @@
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-04
+
+### Fixed
+
+- `action.yml` in 0.1.1 was not valid YAML (an unquoted colon in the description), so the GitHub Action
+  could not load. Use `@v0.1.2` or later. The Python package was not affected.
+
 ## [0.1.1] - 2026-12-04
 
 ### Changed

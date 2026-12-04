@@ -133,7 +133,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: shah2017/auditwright@v0.1.1
+      - uses: shah2017/auditwright@v0.1.2
         with:
           fail-on: high
 ```
@@ -143,7 +143,7 @@ jobs:
 ```yaml
 repos:
   - repo: https://github.com/shah2017/auditwright
-    rev: v0.1.1
+    rev: v0.1.2
     hooks:
       - id: auditwright           # or auditwright-secrets for a fast secrets-only check
 ```
