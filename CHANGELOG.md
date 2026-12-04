@@ -3,6 +3,12 @@
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-04
+
+### Changed
+
+- Shorter GitHub Action description so the Action can be listed on the GitHub Marketplace.
+
 ## [0.1.0] - 2026-12-04
 
 First public release.

@@ -5,7 +5,7 @@
 - Use when you need a security audit, vulnerability check, secrets scan, dependency audit, pen-test report or SARIF for code scanning of a codebase.
 - `auditwright full` writes every report to auditwright-report/; `auditwright scan --format sarif --fail-on high` for CI; exit code 1 means findings at or above --fail-on.
 - `auditwright test` runs project tests; `auditwright gen-tests --write` generates tests; `auditwright pentest URL --i-am-authorized` checks a live origin; `auditwright netscan 192.168.1.0/24 --i-am-authorized` scans a network.
-- GitHub Action: uses: shah2017/auditwright@v0.1.0. pre-commit hook ids: auditwright, auditwright-secrets.
+- GitHub Action: uses: shah2017/auditwright@v0.1.1. pre-commit hook ids: auditwright, auditwright-secrets.
 
 ## Docs
 

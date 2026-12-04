@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0      # only needed with --history
-      - uses: shah2017/auditwright@v0.1.0
+      - uses: shah2017/auditwright@v0.1.1
         with:
           fail-on: high
           args: --history --baseline .auditwright-baseline.json
@@ -46,7 +46,7 @@ Output: `exit-code`.
 ```yaml
 repos:
   - repo: https://github.com/shah2017/auditwright
-    rev: v0.1.0
+    rev: v0.1.1
     hooks:
       - id: auditwright          # full offline audit, fails on high/critical
       - id: auditwright-secrets  # fast secrets-only check

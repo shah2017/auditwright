@@ -1,5 +1,5 @@
 name: Auditwright Security Audit
-description: Security audit, dependency vulnerabilities, secrets, CI/IaC misconfigurations and AI risks, with SARIF, HTML and JUnit reports.
+description: Attacker-minded security audit: code, secrets, dependencies, CI/IaC and AI risks, with SARIF, HTML and JUnit reports.
 branding:
   icon: shield
   color: blue
@@ -28,7 +28,7 @@ inputs:
   version:
     description: >-
       Git ref of auditwright to install. Defaults to the ref this action is used at
-      (for example uses: shah2017/auditwright@v0.1.0 installs v0.1.0).
+      (for example uses: shah2017/auditwright@v0.1.1 installs v0.1.1).
     default: ""
 outputs:
   exit-code:
