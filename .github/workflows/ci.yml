@@ -42,6 +42,7 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest
       - name: Demo smoke test
+        shell: bash
         run: auditwright --version && auditwright rules --format md > /dev/null && auditwright scan src --offline -q --fail-on critical
 
   audit:
